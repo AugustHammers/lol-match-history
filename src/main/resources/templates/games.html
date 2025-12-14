@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Match History</title>
+  </head>
+  <body>
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Blue Team</th>
+          <th>Red Team</th>
+          <th>Result</th>
+          <th>Duration</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="game : ${games}">
+          <td th:text="${#temporals.format(game.date, 'yyyy-MM-dd')}"></td>
+          <td th:text="${game.blueTeamName}"></td>
+          <td th:text="${game.redTeamName}"></td>
+          <td th:text="${game.result}"></td>
+          <td th:text="${#temporals.format(game.duration, 'HH:mm:ss')}"></td>
+        </tr>
+      </tbody>
+    </table>
+  </body>
+</html>
